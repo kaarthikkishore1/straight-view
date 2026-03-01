@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* ===== Custom Theme Configuration ===== */
+@theme {
+  --color-apex-black: #0a0a0f;
+  --color-apex-dark: #111118;
+  --color-apex-card: #16161f;
+  --color-apex-border: #2a2a3a;
+  --color-apex-gray: #8888a0;
+  --color-apex-light: #c8c8d8;
+  --color-apex-red: #ff1a1a;
+  --color-apex-red-dark: #cc0000;
+  --color-apex-red-glow: #ff3333;
+  --color-apex-orange: #ff6b1a;
+  --color-apex-cyan: #00d4ff;
+  --color-apex-purple: #8b5cf6;
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* ===== Global Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0a0f;
+  color: #e0e0f0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff1a1a, #cc0000);
+  border-radius: 3px;
+}
+
+/* ===== Racing Light Streak Background ===== */
+.racing-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.light-streak {
+  position: absolute;
+  width: 2px;
+  height: 100px;
+  background: linear-gradient(180deg, transparent, rgba(255, 26, 26, 0.4), transparent);
+  animation: streakFall linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes streakFall {
+  0% {
+    transform: translateY(-100vh) rotate(15deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(100vh) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+.light-streak:nth-child(1) { left: 5%; animation-duration: 4s; animation-delay: 0s; height: 120px; }
+.light-streak:nth-child(2) { left: 15%; animation-duration: 5s; animation-delay: 1s; height: 80px; }
+.light-streak:nth-child(3) { left: 25%; animation-duration: 3.5s; animation-delay: 0.5s; height: 150px; }
+.light-streak:nth-child(4) { left: 40%; animation-duration: 6s; animation-delay: 2s; height: 90px; }
+.light-streak:nth-child(5) { left: 55%; animation-duration: 4.5s; animation-delay: 0.8s; height: 110px; }
+.light-streak:nth-child(6) { left: 65%; animation-duration: 3s; animation-delay: 1.5s; height: 130px; }
+.light-streak:nth-child(7) { left: 75%; animation-duration: 5.5s; animation-delay: 0.3s; height: 100px; }
+.light-streak:nth-child(8) { left: 85%; animation-duration: 4s; animation-delay: 2.5s; height: 70px; }
+.light-streak:nth-child(9) { left: 95%; animation-duration: 3.8s; animation-delay: 1.2s; height: 140px; }
+.light-streak:nth-child(10) { left: 50%; animation-duration: 5s; animation-delay: 0.7s; height: 160px; }
+
+/* ===== Glassmorphism ===== */
+.glass {
+  background: rgba(22, 22, 31, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-strong {
+  background: rgba(22, 22, 31, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ===== Neon Glow Effects ===== */
+.neon-red {
+  text-shadow: 0 0 10px rgba(255, 26, 26, 0.5), 0 0 20px rgba(255, 26, 26, 0.3), 0 0 40px rgba(255, 26, 26, 0.1);
+}
+
+.neon-border {
+  box-shadow: 0 0 15px rgba(255, 26, 26, 0.15), inset 0 0 15px rgba(255, 26, 26, 0.05);
+  border: 1px solid rgba(255, 26, 26, 0.3);
+}
+
+/* ===== Gradient Text ===== */
+.gradient-text {
+  background: linear-gradient(135deg, #ff1a1a, #ff6b1a, #ff1a1a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Animated Gradient Border ===== */
+.animated-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(from 0deg, #ff1a1a, #ff6b1a, #8b5cf6, #00d4ff, #ff1a1a);
+  border-radius: inherit;
+  z-index: -1;
+  animation: borderSpin 4s linear infinite;
+}
+
+.animated-border::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: #16161f;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+@keyframes borderSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Scroll Progress Bar ===== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff1a1a, #ff6b1a, #ff1a1a);
+  z-index: 9999;
+  transition: width 0.1s ease-out;
+}
+
+/* ===== Racing Car Loader ===== */
+.loader-container {
+  position: fixed;
+  inset: 0;
+  background: #0a0a0f;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.loader-track {
+  width: 200px;
+  height: 4px;
+  background: #1a1a2e;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-car {
+  width: 40px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #ff1a1a, #ff6b1a);
+  border-radius: 2px;
+  position: absolute;
+  animation: raceAcross 1.2s ease-in-out infinite;
+}
+
+@keyframes raceAcross {
+  0% { left: -40px; }
+  100% { left: 200px; }
+}
+
+.loader-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff1a1a, #ff6b1a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ===== Particle Background ===== */
+.particle {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 26, 26, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ===== Tilt Card Effect ===== */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(1000px) rotateY(5deg) rotateX(5deg) scale(1.02);
+}
+
+/* ===== Page Transition ===== */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateX(20px);
+}
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.4s ease;
+}
+.page-transition-exit {
+  opacity: 1;
+}
+.page-transition-exit-active {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.4s ease;
+}
