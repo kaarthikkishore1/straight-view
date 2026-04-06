@@ -1,0 +1,173 @@
+/* ============================================
+   POST A JOB
+============================================ */
+.post-job-page {
+  padding-top: calc(var(--nav-height) + 20px);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+.post-job-form {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  padding: 40px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(168,85,247,0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all var(--transition-fast);
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0,240,255,0.08);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px !important;
+  font-size: 1rem !important;
+  justify-content: center;
+  border: none;
+}
+
+/* Pricing Estimator */
+.pricing-estimator {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.pricing-estimator h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.pricing-estimator > p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.estimate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.estimate-item {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(168,85,247,0.05);
+  border: 1px solid var(--border-glass);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.estimate-item.highlight {
+  border-color: var(--neon-cyan);
+  background: rgba(0,240,255,0.05);
+  box-shadow: 0 0 15px rgba(0,240,255,0.08);
+}
+
+.est-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.est-price {
+  font-weight: 700;
+  color: var(--neon-cyan);
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .form-row { grid-template-columns: 1fr; }
+  .estimate-grid { grid-template-columns: 1fr; }
+  .post-job-form { padding: 24px 20px; }
+
+  .form-group label {
+    font-size: 0.85rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+
+  .pricing-estimator {
+    padding: 24px 20px;
+  }
+
+  .pricing-estimator h3 {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-job-form {
+    padding: 20px 16px;
+  }
+
+  .pricing-estimator {
+    padding: 20px 16px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 11px 12px;
+    font-size: 0.88rem;
+  }
+
+  .submit-btn {
+    padding: 14px !important;
+    font-size: 0.92rem !important;
+  }
+
+  .estimate-item {
+    padding: 14px;
+  }
+}
+

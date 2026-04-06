@@ -1,0 +1,215 @@
+/* ============================================
+   TEAM PORTFOLIO PAGE
+============================================ */
+.portfolio-page {
+  padding-top: calc(var(--nav-height) + 20px);
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* ── Grid ── */
+.team-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+  margin-top: 12px;
+}
+
+/* ── Card ── */
+.team-port-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.team-port-card:hover {
+  box-shadow: 0 12px 40px rgba(168, 85, 247, 0.15), 0 0 20px rgba(0, 240, 255, 0.06);
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+/* ── Photo ── */
+.team-port-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #111;
+}
+
+.team-port-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.05);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.team-port-card:hover .team-port-photo {
+  filter: grayscale(0%) contrast(1);
+  transform: scale(1.05);
+}
+
+/* ── Hover Overlay ── */
+.team-port-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 6, 14, 0.85) 0%,
+    rgba(168, 85, 247, 0.15) 50%,
+    transparent 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.team-port-card:hover .team-port-overlay {
+  opacity: 1;
+}
+
+.team-port-view-text {
+  padding: 12px 28px;
+  background: var(--gradient-primary);
+  color: #06060e;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 50px;
+  letter-spacing: 0.3px;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+}
+
+.team-port-card:hover .team-port-view-text {
+  transform: translateY(0);
+}
+
+/* ── Info Section ── */
+.team-port-info {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-port-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.team-port-role {
+  font-size: 0.82rem;
+  color: var(--neon-cyan);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ── Skills ── */
+.team-port-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.team-port-skills .skill-tag {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+}
+
+/* ── Action Buttons ── */
+.team-port-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.port-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.port-btn-primary {
+  background: var(--gradient-primary);
+  color: #06060e;
+  border: none;
+  flex: 1;
+}
+
+.port-btn-primary:hover {
+  box-shadow: var(--shadow-glow-cyan);
+  transform: translateY(-2px);
+}
+
+.port-btn-outline {
+  background: rgba(168, 85, 247, 0.08);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-glass);
+}
+
+.port-btn-outline:hover {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: var(--neon-purple);
+  color: var(--text-primary);
+}
+
+.port-btn-disabled {
+  background: rgba(148, 163, 184, 0.06);
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  cursor: default;
+  flex: 1;
+  font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .team-portfolio-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .team-portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .team-port-info {
+    padding: 16px 18px 20px;
+  }
+
+  .team-port-info h3 {
+    font-size: 1rem;
+  }
+
+  .team-port-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .team-portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}

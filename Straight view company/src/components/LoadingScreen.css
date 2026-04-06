@@ -1,0 +1,107 @@
+/* ============================================
+   LOADING SCREEN
+============================================ */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #06060e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.loading-rings {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.ring-1 {
+  inset: 0;
+  border-top-color: #00f0ff;
+  animation: spin 1s linear infinite;
+}
+
+.ring-2 {
+  inset: 10px;
+  border-right-color: #a855f7;
+  animation: spin 1.5s linear infinite reverse;
+}
+
+.ring-3 {
+  inset: 20px;
+  border-bottom-color: #f0abfc;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-screen .loading-logo {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-screen .loading-logo span {
+  background: linear-gradient(135deg, #00f0ff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.loading-bar-container {
+  width: 180px;
+  height: 3px;
+  background: rgba(168,85,247,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00f0ff, #a855f7);
+  border-radius: 2px;
+  animation: loadProgress 2s ease-in-out forwards;
+}
+
+.loading-text {
+  color: #64748b;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+@keyframes loadProgress {
+  0% { width: 0%; }
+  40% { width: 50%; }
+  80% { width: 85%; }
+  100% { width: 100%; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
